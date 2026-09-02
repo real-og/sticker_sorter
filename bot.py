@@ -4,7 +4,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.contrib.fsm_storage.memory import MemoryStorage
 import logging
 from aiogram.utils.exceptions import FileIsTooBig
-from config import BOT_TOKEN
+from config import BOT_TOKEN, PROXY
 import sorter
 
 
@@ -15,7 +15,7 @@ logging.basicConfig(level=logging.WARNING)
 
 storage = MemoryStorage()
 
-bot = Bot(token=BOT_TOKEN, parse_mode="HTML")
+bot = Bot(token=BOT_TOKEN, parse_mode="HTML", proxy=PROXY)
 dp = Dispatcher(bot, storage=storage)
 
 @dp.message_handler(commands=['start'], state="*")
